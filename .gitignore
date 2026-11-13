@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+# The book and anything extracted from it never enter this repository.
+*.pdf
+book/
+extracts/
