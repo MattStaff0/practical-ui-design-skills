@@ -1,0 +1,9 @@
+{
+  "name": "ui",
+  "version": "0.1.0",
+  "displayName": "Practical UI",
+  "description": "Build and review front ends with checkable UI rules: design foundations (colour, type, spacing tokens), screens matched to users' mental models, forms, copy, and reviews that separate tool-verified findings from judgment calls. Rules paraphrase Practical UI (2nd edition) by Adham Dannaway and cite its chapters and pages.",
+  "author": {
+    "name": "Matt Stafford"
+  }
+}

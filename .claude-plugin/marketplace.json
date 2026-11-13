@@ -1,0 +1,14 @@
+{
+  "name": "practical-ui",
+  "description": "UI design skills for building and reviewing front ends, based on Practical UI by Adham Dannaway.",
+  "owner": {
+    "name": "Matt Stafford"
+  },
+  "plugins": [
+    {
+      "name": "ui",
+      "source": "./",
+      "description": "Design foundations, screens, forms, copy, and reviews, with checkable rules that cite the book's chapters and pages."
+    }
+  ]
+}
