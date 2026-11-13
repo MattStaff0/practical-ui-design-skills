@@ -1,0 +1,114 @@
+/*
+ * Design tokens: the only place raw values live.
+ * Components use the semantic names below (var(--color-text-strong)), never raw values.
+ * Starter values: replace the brand colour and check every pair with scripts/contrast.mjs.
+ * Rules: rules/COL.md (palette, contrast, naming), LAY.md (spacing), TYPE.md (type).
+ *
+ * Colour method (PUI-COL-24 to -41): one brand colour for interactive elements only;
+ * five role variations made from black (light mode) or white (dark mode) at fixed
+ * opacities, so they look the same on every surface; three status colours.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds (solid). Light mode uses one white for all three elevations. */
+  --color-bg-base: #ffffff;
+  --color-bg-raised: #ffffff;
+  --color-bg-overlay: #ffffff;
+
+  /* Foreground roles: black at fixed opacities (PUI-COL-38). */
+  --color-text-strong: rgb(0 0 0 / 0.9);
+  --color-text-weak: rgb(0 0 0 / 0.6);
+  --color-stroke-strong: rgb(0 0 0 / 0.45);
+  --color-stroke-weak: rgb(0 0 0 / 0.1);
+  --color-fill: rgb(0 0 0 / 0.04);
+
+  /* Brand: links, buttons, focus. Nothing non-interactive (PUI-COL-20). Replace this value. */
+  --color-brand: #1d5bd6;
+  --color-brand-stroke: rgb(29 91 214 / 0.8);
+  --color-brand-stroke-weak: rgb(29 91 214 / 0.2);
+  --color-brand-fill: rgb(29 91 214 / 0.05);
+  --color-on-brand: #ffffff;
+
+  /* Status: always with an icon or text, never colour alone (PUI-COL-15, -16). */
+  --color-error: #c4291c;
+  --color-warning: #9a5b00;
+  --color-success: #1e7a34;
+
+  /* Interaction states: a translucent layer over the element, no new colours (PUI-COL-43). */
+  --color-state-hover: rgb(0 0 0 / 0.04);
+  --color-state-press: rgb(0 0 0 / 0.1);
+  --focus-ring: 0 0 0 3px rgb(29 91 214 / 0.5);
+
+  /* Depth: two shadows only (PUI-COL-32). */
+  --shadow-raised: 0 1px 3px rgb(0 0 0 / 0.12);
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.16);
+
+  /* Spacing: t-shirt sizes on an 8-point base (PUI-LAY-19, -20). 2xs only for dense UI. */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 48px;
+  --space-2xl: 80px;
+
+  /* Radius: three options. */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+
+  /* Type: one sans serif family, two weights, base 16px × 1.25, rounded to whole px;
+     line heights on a 4px grid, tighter as size grows (PUI-TYPE-01, -07, -10, -18). */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-weight-regular: 400;
+  --font-weight-bold: 600;
+
+  --font-size-xs: 14px;  --line-height-xs: 20px;
+  --font-size-s: 16px;   --line-height-s: 24px;   /* UI text */
+  --font-size-m: 18px;   --line-height-m: 28px;   /* long body text: 18px minimum (PUI-TYPE-15) */
+  --font-size-l: 20px;   --line-height-l: 28px;
+  --font-size-xl: 25px;  --line-height-xl: 32px;
+  --font-size-2xl: 31px; --line-height-2xl: 40px;
+  --font-size-3xl: 39px; --line-height-3xl: 48px;
+
+  --measure: 65ch; /* long text: 40–80 characters per line (PUI-TYPE-19) */
+  --target-min: 48px; /* minimum target size (PUI-BTN-25) */
+}
+
+/* Dark mode: same roles, white at fixed opacities, three progressively lighter surfaces
+   for elevation (PUI-COL-30, -34, -38). Applied by system setting unless the page forces light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg-base: #121417;
+    --color-bg-raised: #1b1e23;
+    --color-bg-overlay: #24282e;
+
+    --color-text-strong: rgb(255 255 255 / 1);
+    --color-text-weak: rgb(255 255 255 / 0.78);
+    --color-stroke-strong: rgb(255 255 255 / 0.6);
+    --color-stroke-weak: rgb(255 255 255 / 0.12);
+    --color-fill: rgb(255 255 255 / 0.06);
+
+    /* Lighter, less saturated brand and status colours for dark backgrounds (PUI-COL-40). */
+    --color-brand: #8db0ff;
+    --color-brand-stroke: rgb(141 176 255 / 0.8);
+    --color-brand-stroke-weak: rgb(141 176 255 / 0.2);
+    --color-brand-fill: rgb(141 176 255 / 0.05);
+    --color-on-brand: #10141a;
+
+    --color-error: #ff8a80;
+    --color-warning: #ffc069;
+    --color-success: #7ddc8f;
+
+    --color-state-hover: rgb(255 255 255 / 0.06);
+    --color-state-press: rgb(255 255 255 / 0.12);
+    --focus-ring: 0 0 0 3px rgb(141 176 255 / 0.6);
+
+    --shadow-raised: none;  /* elevation comes from the lighter surfaces */
+    --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+}
