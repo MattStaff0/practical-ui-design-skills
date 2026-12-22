@@ -98,5 +98,3 @@ docs/chapter-map.md   the book, chapter by chapter, paraphrased with page refere
 ## Attribution and copyright
 
 The rules, trees, and chapter map paraphrase and cite ***Practical UI* (2nd edition, 2024) by Adham Dannaway** ([practical-ui.com](https://www.practical-ui.com)). This repository contains no text, figures, tables, or example images from the book; read the cited pages for the full reasoning and the visual examples, which are the book's best part. The book itself, and any extract of it, never goes into this repository.
-
-This repository is private and grants no license. The tool-check commands refer to axe-core, Playwright, stylelint, eslint-plugin-jsx-a11y, pa11y, Lighthouse, and apca-w3, each under its own license.
